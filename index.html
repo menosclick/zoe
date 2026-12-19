@@ -972,7 +972,7 @@
             return;
           }
 
-          if (!SUBMIT_ENDPOINT || SUBMIT_ENDPOINT === 'https://script.google.com/macros/s/AKfycbw23ZJ7E4mZAZMUNFCgDvYOoA_S_y1X4-w2DIklw0akAPEAIOT0zWXDa4C62Dv5rV4/exec') {
+          if (!SUBMIT_ENDPOINT || SUBMIT_ENDPOINT.includes('__SUBMIT_ENDPOINT__')) {
             showGuideError('El formulario está en configuración. Intenta de nuevo en unos minutos.');
             return;
           }
