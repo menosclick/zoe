@@ -324,6 +324,184 @@
       text-underline-offset: 3px;
     }
 
+
+    .guideCard {
+      margin: 0 0 14px;
+      border: 1px solid #e7d5cc;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #fffcf9 0%, #ffffff 100%);
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+      overflow: hidden;
+    }
+
+    .guideSummary {
+      list-style: none;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .guideSummary::-webkit-details-marker {
+      display: none;
+    }
+
+    .guideSummary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .guideMeta {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .guideBadge {
+      display: inline-block;
+      margin: 0 0 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .guideTitle {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .guideCopy {
+      margin: 5px 0 0;
+      font-size: 0.86rem;
+      line-height: 1.42;
+      color: var(--muted);
+    }
+
+    .guideChevron {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      min-height: 34px;
+      margin-top: 2px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: transform 160ms ease;
+    }
+
+    .guideCard[open] .guideChevron {
+      transform: rotate(180deg);
+    }
+
+    .guideBody {
+      padding: 0 16px 16px;
+      border-top: 1px solid #f0e7df;
+    }
+
+    .guideForm {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding-top: 12px;
+    }
+
+    .guideBtn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.15;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: opacity 150ms ease, transform 120ms ease;
+    }
+
+    .guideBtn:active {
+      transform: scale(0.985);
+    }
+
+    .guideBtn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .guideBtn:focus-visible,
+    .guideDownload:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .guideError {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #b91c1c;
+    }
+
+    .guideSuccess {
+      margin-top: 12px;
+      padding: 14px;
+      border: 1px solid #86efac;
+      border-radius: 12px;
+      background: #f0fdf4;
+      color: var(--green-ink);
+    }
+
+    .guideSuccessTitle {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .guideDownload {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--green);
+      color: var(--green-ink);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      touch-action: manipulation;
+    }
+
+    .guideHidden {
+      display: none !important;
+    }
+
     @media (min-width: 640px) {
       .fields {
         grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
@@ -337,6 +515,16 @@
       .paso {
         padding: 18px 20px;
       }
+
+      .guideForm {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      }
+
+      .guideBtn,
+      .guideError {
+        grid-column: 1 / -1;
+      }
+
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -358,6 +546,64 @@
         <h1 class="title">Prompts listos para tu rol · Taller IA Zoe × MenosClick</h1>
         <p class="subtitle">Lunes 21 de diciembre · Barquisimeto</p>
       </header>
+
+      <details class="guideCard" id="guide-card">
+        <summary class="guideSummary">
+          <div class="guideMeta">
+            <span class="guideBadge">Opcional · PDF gratis</span>
+            <h2 class="guideTitle">Guía PDF del taller + Tips semanales de IA</h2>
+            <p class="guideCopy">Opcional — Déjanos tu correo para descargar ahora mismo la Guía completa de Asesores (PDF) y recibir tips prácticos de IA aplicada de MenosClick.</p>
+          </div>
+          <span class="guideChevron" aria-hidden="true">▾</span>
+        </summary>
+        <div class="guideBody">
+          <form class="guideForm" id="guide-form" novalidate>
+            <label class="field">
+              Nombre
+              <input
+                id="guide-name"
+                type="text"
+                placeholder="Tu nombre"
+                autocomplete="name"
+                autocapitalize="words"
+                enterkeyhint="next"
+                maxlength="80"
+                required
+              >
+            </label>
+            <label class="field">
+              Tu correo electrónico
+              <input
+                id="guide-email"
+                type="email"
+                placeholder="nombre@correo.com"
+                autocomplete="email"
+                inputmode="email"
+                enterkeyhint="done"
+                maxlength="120"
+                required
+              >
+            </label>
+            <button type="submit" class="guideBtn" id="guide-submit">
+              Recibir y descargar Guía PDF
+            </button>
+            <p class="guideError guideHidden" id="guide-error" role="alert"></p>
+          </form>
+
+          <div class="guideSuccess guideHidden" id="guide-success" aria-live="polite">
+            <p class="guideSuccessTitle">¡Listo! Aquí tienes tu Guía PDF</p>
+            <a
+              class="guideDownload"
+              href="./guia-ia-zoe-menosclick.pdf"
+              download="Guia-IA-Asesores-Zoe-MenosClick.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Descargar Guía PDF (3.1 MB)
+            </a>
+          </div>
+        </div>
+      </details>
 
       <div class="sticky">
         <form class="fields" id="personalize-form">
@@ -655,6 +901,126 @@
         state.zone = event.target.value;
         renderPrompts();
       });
+
+
+      const SUBMIT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw23ZJ7E4mZAZMUNFCgDvYOoA_S_y1X4-w2DIklw0akAPEAIOT0zWXDa4C62Dv5rV4/exec';
+      const GUIDE_STORAGE_KEY = 'menosclick_zoe_guide_unlocked_v1';
+      const guideCard = document.getElementById('guide-card');
+      const guideForm = document.getElementById('guide-form');
+      const guideNameInput = document.getElementById('guide-name');
+      const guideEmailInput = document.getElementById('guide-email');
+      const guideSubmitBtn = document.getElementById('guide-submit');
+      const guideErrorEl = document.getElementById('guide-error');
+      const guideSuccessEl = document.getElementById('guide-success');
+
+      function showGuideUnlocked() {
+        if (guideForm) guideForm.classList.add('guideHidden');
+        if (guideSuccessEl) guideSuccessEl.classList.remove('guideHidden');
+      }
+
+      function showGuideError(msg) {
+        if (!guideErrorEl) return;
+        guideErrorEl.textContent = msg;
+        guideErrorEl.classList.remove('guideHidden');
+      }
+
+      function clearGuideError() {
+        if (!guideErrorEl) return;
+        guideErrorEl.textContent = '';
+        guideErrorEl.classList.add('guideHidden');
+      }
+
+      try {
+        if (window.localStorage && localStorage.getItem(GUIDE_STORAGE_KEY) === '1') {
+          showGuideUnlocked();
+        }
+      } catch (e) {}
+
+      // Two-way sync: typing in personalizer populates guideName if empty, and vice versa
+      nameInput.addEventListener('input', function () {
+        if (guideNameInput && !guideNameInput.value.trim()) {
+          guideNameInput.value = nameInput.value;
+        }
+      });
+
+      if (guideNameInput) {
+        guideNameInput.addEventListener('input', function () {
+          if (!state.name.trim()) {
+            nameInput.value = guideNameInput.value;
+            state.name = guideNameInput.value;
+            renderPrompts();
+          }
+        });
+      }
+
+      if (guideForm) {
+        guideForm.addEventListener('submit', async function (event) {
+          event.preventDefault();
+          clearGuideError();
+
+          const nombre = (guideNameInput ? guideNameInput.value : '').trim() || state.name.trim();
+          const correo = (guideEmailInput ? guideEmailInput.value : '').trim();
+
+          if (!nombre) {
+            showGuideError('Escribe tu nombre para continuar.');
+            if (guideNameInput) guideNameInput.focus();
+            return;
+          }
+          if (!correo || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
+            showGuideError('Escribe un correo electrónico válido.');
+            if (guideEmailInput) guideEmailInput.focus();
+            return;
+          }
+
+          if (!SUBMIT_ENDPOINT || SUBMIT_ENDPOINT === 'https://script.google.com/macros/s/AKfycbw23ZJ7E4mZAZMUNFCgDvYOoA_S_y1X4-w2DIklw0akAPEAIOT0zWXDa4C62Dv5rV4/exec') {
+            showGuideError('El formulario está en configuración. Intenta de nuevo en unos minutos.');
+            return;
+          }
+
+          if (!state.name.trim()) {
+            state.name = nombre;
+            nameInput.value = nombre;
+            renderPrompts();
+          }
+
+          const currentRole = ROLES.find(function (r) { return r.id === state.roleId; }) || ROLES[0];
+          const payload = {
+            nombre: nombre,
+            correo: correo,
+            zona: state.zone.trim(),
+            rol: currentRole ? currentRole.label : '',
+            fuente: 'Taller Zoe Barquisimeto (21 dic 2026)',
+            permiso_newsletter: 'Sí'
+          };
+
+          if (guideSubmitBtn) {
+            guideSubmitBtn.disabled = true;
+            guideSubmitBtn.textContent = 'Enviando…';
+          }
+
+          try {
+            const resp = await fetch(SUBMIT_ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            });
+            if (!resp.ok) {
+              throw new Error('HTTP ' + resp.status);
+            }
+            try {
+              if (window.localStorage) localStorage.setItem(GUIDE_STORAGE_KEY, '1');
+            } catch (e) {}
+            showGuideUnlocked();
+            if (guideCard) guideCard.open = true;
+          } catch (err) {
+            showGuideError('No pudimos guardar tu correo ahora mismo. Revisa tu conexión e intenta de nuevo.');
+            if (guideSubmitBtn) {
+              guideSubmitBtn.disabled = false;
+              guideSubmitBtn.textContent = 'Recibir y descargar Guía PDF';
+            }
+          }
+        });
+      }
 
       renderTabs();
       renderPrompts();
