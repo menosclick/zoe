@@ -536,6 +536,255 @@
         transform: none;
       }
     }
+
+    /* Upgraded role tabs & interactive previews */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tab {
+      flex: 1 1 calc(50% - 6px);
+      min-height: 42px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .tab:hover {
+      border-color: #b7ada3;
+    }
+
+    .tab[aria-selected='true'] {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--ivory);
+    }
+
+    .tabAll {
+      flex: 1 1 100%;
+    }
+
+    @media (min-width: 560px) {
+      .tab,
+      .tabAll {
+        flex: 1 1 auto;
+      }
+    }
+
+    /* Compact collapsible Paso 0 so role prompts are immediately visible */
+    .pasoCompact {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .pasoHeader {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+    }
+
+    .pasoHeaderText {
+      min-width: 0;
+      flex: 1 1 240px;
+    }
+
+    .pasoActions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .copyMini {
+      min-height: 38px;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 10px;
+      background: var(--ink);
+      color: var(--ivory);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .copyMini.copyDone {
+      background: var(--green);
+      color: var(--green-ink);
+    }
+
+    .pasoToggle {
+      min-height: 38px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .pasoBodyWrap {
+      padding: 0 16px 16px;
+      border-top: 1px solid #f0e6df;
+    }
+
+    /* Active role banner */
+    .roleBanner {
+      padding: 12px 14px;
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      background: #fffdfb;
+      border-top: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 170px;
+    }
+
+    .roleBannerTop {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .roleBannerTitle {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .roleBannerCount {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .roleBannerDesc {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .roleTag {
+      display: inline-block;
+      margin: 0 0 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    @keyframes roleFadeIn {
+      from { opacity: 0.35; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .roleFade {
+      animation: roleFadeIn 180ms ease-out;
+    }
+
+    /* Collapsible "Ver ejemplo real (cómo responde la IA)" */
+    .exampleBox {
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #faf7f3;
+      overflow: hidden;
+    }
+
+    .exampleSummary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .exampleSummary::-webkit-details-marker {
+      display: none;
+    }
+
+    .exampleChevron {
+      font-size: 0.8rem;
+      color: var(--muted);
+      transition: transform 150ms ease;
+    }
+
+    .exampleBox[open] .exampleChevron {
+      transform: rotate(180deg);
+    }
+
+    .exampleBody {
+      padding: 10px 12px 12px;
+      border-top: 1px solid var(--line);
+      background: #ffffff;
+    }
+
+    .exampleLabel {
+      margin: 0 0 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .exampleInput {
+      margin: 0 0 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--ivory);
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .exampleOutput {
+      margin: 0;
+      padding: 10px 12px;
+      border-left: 3px solid var(--green);
+      border-radius: 8px;
+      background: #f6fef9;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #1f2937;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
   </style>
 </head>
 <body>
@@ -654,17 +903,31 @@
   <script>
     (function () {
       const DATA = {"PASO_0":{"id":"paso-0","title":"Paso 0: Enséñale a la IA quién eres (cópialo primero en un chat nuevo)","body":"Vas a trabajar conmigo como copiloto de un asesor de Zoe Soluciones Inmobiliarias, en Barquisimeto, Venezuela.\n\nQuién soy: [TU NOMBRE]. Atiendo sobre todo [ZONA]. Hablo con propietarios, compradores e inquilinos por WhatsApp. Los precios se manejan en dólares (USD).\n\nCómo debes ayudarme:\n- Español de Venezuela, claro y cercano, como se habla de verdad por WhatsApp.\n- Frases cortas. Sin relleno, sin tono de robot, sin \"estimado cliente\" y sin adjetivos vacíos (único, exclusivo, imperdible, oportunidad única).\n- Trata a la gente de tú. Si la conversación ya viene de usted, sigue de usted.\n- Cada mensaje que te pida tiene que salir listo para copiar y pegar.\n- No inventes precio, metros, dirección, gastos, nombres ni datos de una operación. Si falta un dato, pregunta solo lo necesario o deja el hueco así: [COMPLETAR].\n- Ve al punto. Si te pido un mensaje, entrégalo. Si te pido un análisis, cierra con el siguiente paso concreto.\n- No hables de otras empresas. No expliques que eres un modelo. El texto lo envío yo, con mi nombre.\n\nResponde con una sola línea confirmando mi nombre y mi zona, y espera el primer caso."},"ROLES":[{"id":"captacion","label":"Captación","prompts":[{"id":"captacion-audio","title":"Guión de audio/WhatsApp para captar propietario sin sonar vendedor","body":"Soy [TU NOMBRE], asesor de Zoe Soluciones Inmobiliarias. Trabajo [ZONA], en Barquisimeto.\n\nEscríbeme un guión para contactar a un propietario que todavía no me ha pedido vender. El objetivo es abrir conversación y ofrecer una lectura honesta del mercado, sin sonar vendedor ni presionar.\n\nDevuélveme dos piezas:\n1. Guión de audio de WhatsApp, de 30 a 40 segundos al hablarlo. Márcalo para decirlo en voz alta, con pausas así: /. Español de Venezuela, de persona a persona.\n2. El mismo mensaje en texto, de 4 a 6 líneas, por si prefiere leer.\n\nIncluye:\n- Que trabajo [ZONA] y veo de cerca cómo se están cerrando operaciones en dólares.\n- Una sola pregunta al final, fácil de responder por nota de voz.\n- Mi nombre, [TU NOMBRE], de forma natural.\n\nNo uses urgencia falsa, listas de servicios ni frases de anuncio.\n\nSi te paso un dato del propietario o del inmueble, úsalo. Si no te paso nada, deja el guión general para [ZONA] y marca [COMPLETAR] solo donde haga falta un nombre.\n\nDatos que sí tengo:"},{"id":"captacion-precio","title":"Análisis de objeción de precio \"mi vecino vendió más caro\" con argumento de negociación","body":"Soy [TU NOMBRE], asesor de Zoe Soluciones Inmobiliarias en Barquisimeto. Trabajo [ZONA].\n\nUn propietario me dice: \"mi vecino vendió más caro\". Quiero responder con un argumento de negociación serio, sin desvalorizar su inmueble y sin discutir.\n\nCon lo que te pase, arma:\n1. Una lectura breve de por qué dos precios del mismo sector no se comparan solos: estado, metros útiles, piso, puesto de estacionamiento, tiempo en el mercado, forma de pago en USD y qué incluía el cierre.\n2. Tres preguntas cortas para entender a qué operación se refiere, sin sonar a interrogatorio.\n3. Un mensaje de WhatsApp listo para enviar: reconoce su punto, explica la diferencia con calma y propone un precio de salida realista en USD, más un plan si en unas semanas no hay visitas calificadas.\n4. Una frase de cierre que deje la decisión en sus manos.\n\nTono de asesor de confianza. Sin presión. Firma: [TU NOMBRE].\n\nDatos:\n- Inmueble:\n- Precio que pide el propietario (USD):\n- Lo que escuchó del vecino:\n- Lo que yo sé de operaciones recientes en [ZONA]:"},{"id":"captacion-ficha","title":"Checklist + ficha persuasiva de inmueble lista para Instagram y WhatsApp","body":"Soy [TU NOMBRE], de Zoe Soluciones Inmobiliarias. Voy a publicar un inmueble en [ZONA], Barquisimeto.\n\nCon los datos que te pase, arma dos piezas. No inventes metros, precio, gastos ni servicios. Si falta algo, escribe [COMPLETAR].\n\nA) Checklist de captación, con casillas, de lo que me falta antes de publicar: fotos, medidas, gastos, documentos, estado real y las preguntas que un comprador va a hacer por WhatsApp.\n\nB) Ficha persuasiva, concreta, sin adjetivos vacíos:\n- Titular de una línea.\n- 5 a 7 líneas con lo que de verdad ayuda a decidir en [ZONA]: distribución, luz, acceso, gastos y precio en USD.\n- Versión para Instagram, con saltos de línea y 4 hashtags locales sobrios.\n- Versión para WhatsApp, más corta, que se lea en el teléfono sin un scroll largo.\n- Cierre invitando a escribirme, con mi nombre: [TU NOMBRE].\n\nDatos del inmueble:"}]},{"id":"ventas","label":"Ventas & Cierre","prompts":[{"id":"ventas-lead","title":"Respuesta en menos de 3 minutos a lead frío de Instagram/WhatsApp para calificar presupuesto y zona","body":"Soy [TU NOMBRE], asesor de Zoe Soluciones Inmobiliarias. Atiendo [ZONA], Barquisimeto. Los precios se hablan en USD y el canal es WhatsApp.\n\nLlegó un lead frío por Instagram o WhatsApp. Escríbeme una respuesta que yo pueda enviar en menos de un minuto, para calificar presupuesto y zona sin interrogarlo.\n\nLa respuesta debe:\n- Saludar por su nombre si viene en el mensaje. Si no viene, un saludo corto.\n- Mostrar que leí lo que escribió, en una frase.\n- Hacer solo 3 preguntas: qué zona o referencia busca (partimos de [ZONA] si no dijo otra), presupuesto aproximado en USD, y si es para vivir o invertir y para cuándo.\n- Cerrar con un solo siguiente paso: le mando 2 opciones que encajen, o coordinamos 5 minutos.\n- Caber en una pantalla de celular. Tono humano. Cero plantilla de call center.\n- Firmar con [TU NOMBRE].\n\nMensaje del lead:"},{"id":"ventas-seguimiento","title":"Seguimiento humano a los 3 y 7 días sin sonar insistente","body":"Soy [TU NOMBRE], de Zoe Soluciones Inmobiliarias. Este contacto vio opciones en [ZONA] y no respondió.\n\nEscríbeme dos seguimientos listos para WhatsApp. Tienen que sonar a persona, no a secuencia automática.\n\n1. Día 3. Retoma un detalle concreto de lo que hablamos (la zona, el tipo de inmueble o una duda que dejó). Una sola pregunta. No escribas \"solo quería hacer seguimiento\" ni \"quedo atento a tus comentarios\".\n2. Día 7. Más breve. Deja la puerta abierta: sigo pendiente de lo que entre en [ZONA] dentro de su rango, y puede escribirme cuando le sirva. Sin culpa y sin urgencia falsa.\n\nFirma ambos con [TU NOMBRE]. Frases cortas, español de Venezuela.\n\nContexto de la conversación (lo que sí sé):"},{"id":"ventas-comparativa","title":"Comparativa rápida de 2-3 opciones para decidir visita","body":"Soy [TU NOMBRE], asesor de Zoe Soluciones Inmobiliarias en Barquisimeto. Mi cliente está mirando en [ZONA].\n\nCon las 2 o 3 opciones que te pase, arma una comparativa para decidir cuál visitar primero. Tiene que leerse bien en WhatsApp, en el teléfono.\n\nFormato:\n- Una línea con lo que el cliente está priorizando.\n- Una lista paralela por opción: precio en USD, gastos que sí conocemos, distribución, estado, qué tan práctica es respecto a [ZONA], y la pega honesta de cada una.\n- Recomendación clara: cuál visitar primero y por qué, en 3 líneas. Si una no conviene, dilo con tacto.\n- Un mensaje corto para proponer las visitas, firmado por [TU NOMBRE].\n\nNo adornes. No inventes datos. Si falta algo, escribe \"no lo tenemos\".\n\nOpciones:"}]},{"id":"alquileres","label":"Alquileres","prompts":[{"id":"alquiler-filtro","title":"Filtro respetuoso de perfil de inquilino por WhatsApp antes de agendar visita","body":"Soy [TU NOMBRE], de Zoe Soluciones Inmobiliarias. Tenemos un alquiler en [ZONA], Barquisimeto. El canon se habla en USD.\n\nEscríbeme un mensaje de WhatsApp para filtrar el perfil del interesado antes de agendar la visita. Respetuoso: no es un interrogatorio y no suena a rechazo por adelantado.\n\nEn un solo mensaje:\n- Agradece breve que haya escrito.\n- Pide solo 4 datos, para no hacerle perder el viaje: para cuántas personas, desde cuándo, si puede respaldar el canon (sin pedir documentos todavía) y si acepta las condiciones que te indico abajo.\n- Explica en una frase por qué preguntas: para confirmar que el inmueble le sirve antes de coordinar la visita.\n- Cierra de forma amable y firma [TU NOMBRE].\n\nTutea, cercano. Si te digo que la relación es de usted, pásalo a usted.\n\nCondiciones que sí o sí hay que decir:"},{"id":"alquiler-anuncio","title":"Copy de anuncio de alquiler de alta rotación en Barquisimeto","body":"Soy [TU NOMBRE], Zoe Soluciones Inmobiliarias, Barquisimeto. Necesito un anuncio de alquiler que rote rápido en [ZONA].\n\nCon los datos de abajo, escribe:\n1. Título de máximo 8 palabras, con el tipo de inmueble y la zona.\n2. Cuerpo para Instagram y portales: entre 90 y 130 palabras, concreto, canon en USD, qué incluye, qué no incluye y para quién encaja de verdad.\n3. Versión corta para estado o difusión de WhatsApp: 6 líneas, empezando por el dato que la gente pregunta primero.\n4. Tres objeciones típicas de un alquiler en [ZONA] y una línea honesta para cada una, sin maquillar.\n\nEspañol de Venezuela. Sin \"lujoso\", \"único\" o \"imperdible\", salvo que un dato real lo justifique. Firma o contacto: [TU NOMBRE].\n\nDatos:"},{"id":"alquiler-renovacion","title":"Mensaje de renovación / actualización de canon con tacto","body":"Soy [TU NOMBRE], de Zoe Soluciones Inmobiliarias. Tengo que escribirle a un inquilino de [ZONA] para hablar de renovación y de la actualización del canon en USD.\n\nEl mensaje necesita tacto: agradecer el cuidado del inmueble si aplica, explicar el ajuste con una razón concreta (no un \"por el mercado\" suelto), decir el canon nuevo, la fecha desde la que aplica y dejar una puerta para conversarlo.\n\nDevuélveme:\n- Mensaje de WhatsApp, de 8 a 12 líneas, listo para enviar, firmado por [TU NOMBRE].\n- Una versión más corta, por si la relación es de años y no hace falta tanto contexto.\n- Dos líneas de qué no decir, para no tensar la conversación.\n\nTono respetuoso y directo. Sin disculparte de más y sin endurecerte.\n\nDatos:\n- Canon actual (USD):\n- Canon propuesto (USD):\n- Desde cuándo:\n- Motivo real del ajuste:\n- Cómo ha sido la relación:"}]},{"id":"gerencia","label":"Gerencia & Equipo","prompts":[{"id":"gerencia-resumen","title":"Resumen semanal de cartera, propiedades estancadas y cuellos de botella","body":"Soy [TU NOMBRE]. Sigo la cartera del equipo de Zoe Soluciones Inmobiliarias en Barquisimeto, con foco en [ZONA] y el resto de las zonas que te indique.\n\nCon las notas crudas que te pegue (WhatsApp, notas de voz pasadas a texto, listas), arma un resumen semanal breve para gerencia:\n\n1. Cartera activa: qué hay en captación, en venta y en alquiler, y en qué zona. Si no doy el número, no lo inventes: escribe \"sin dato\".\n2. Propiedades estancadas: las que llevan más tiempo sin visita o sin oferta, con la hipótesis más simple del atasco (precio en USD, fotos, acceso o seguimiento).\n3. Cuellos de botella del equipo: dónde se está yendo el tiempo (leads sin respuesta, visitas sin reporte, documentos).\n4. Tres decisiones para esta semana. Cada una con dueño y fecha. Si en mis notas no hay dueño, marca [ASIGNAR].\n\nTono interno, directo, sin discurso motivacional. Español claro.\n\nNotas de la semana:"},{"id":"gerencia-reunion","title":"Guión de reunión rápida de 15 minutos con asesores","body":"Soy [TU NOMBRE], de Zoe Soluciones Inmobiliarias. Tengo 15 minutos con los asesores. La zona que más nos importa esta semana es [ZONA].\n\nArma un guión que quepa en 15 minutos, minuto a minuto:\n\n- 0 a 2 min: cómo abrimos, sin rodeos.\n- 2 a 7 min: propiedades estancadas y qué se decide ahí mismo (ajustar precio en USD, mejorar la ficha o reasignar).\n- 7 a 12 min: leads calientes y quién responde hoy.\n- 12 a 15 min: un solo compromiso por asesor, dicho en voz alta.\n\nIncluye también:\n- 5 preguntas cortas para hacer yo.\n- Qué no se discute en esta reunión y se deja para un aparte.\n- Un mensaje de WhatsApp de 4 líneas para el grupo del equipo, la noche anterior, firmado por [TU NOMBRE], con la hora y lo que cada quien debe traer.\n\nTono de equipo: respetuoso y concreto. Sin arenga.\n\nContexto de esta semana:"},{"id":"gerencia-queja","title":"Respuesta diplomática a cliente molesto o queja","body":"Soy [TU NOMBRE], asesor de Zoe Soluciones Inmobiliarias en Barquisimeto. Un cliente vinculado a [ZONA] está molesto o dejó una queja.\n\nEscríbeme una respuesta de WhatsApp que yo pueda enviar hoy. Diplomática y humana. No uses \"lamentamos los inconvenientes\" ni otras fórmulas de call center.\n\nEstructura:\n1. Reconozco lo que le pasó, con sus palabras, sin discutir y sin echarle la culpa a un compañero.\n2. Digo qué voy a hacer yo, concreto, y para cuándo.\n3. Si hubo un error nuestro, lo nombro sin dramatizar. Si todavía no tengo el dato, no prometo un resultado: prometo la próxima actualización.\n4. Cierro con una pregunta o un horario para hablar, y firmo [TU NOMBRE].\n\nAdemás:\n- Una versión más breve, por si el enojo es alto y un mensaje largo empeora las cosas.\n- Una nota interna de 3 líneas para el equipo: qué pasó, qué no repetir y quién da el siguiente paso.\n\nTono sereno, de persona. Español de Venezuela.\n\nQué escribió el cliente:\nQué sé que es cierto:\nQué todavía no sé:"}]}]};
+      const EXAMPLES = {"paso-0":{"output":"Listo, [TU NOMBRE]. Te ayudo como copiloto inmobiliario de Zoe Soluciones Inmobiliarias en [ZONA]. Pásame el primer caso cuando quieras."},"captacion-audio":{"input":"Propietario: Sr. Carlos. Tiene un apartamento de 3 hab en Venta en Residencias El Este, lleva 4 meses publicado por su cuenta sin visitas.","output":"1) Guión de audio (35 s):\n\"Hola Sr. Carlos, ¿cómo está? Le habla [TU NOMBRE], de Zoe Soluciones Inmobiliarias. / Trabajo todos los días aquí en [ZONA] y vi que tiene su apartamento publicado hace un tiempo. / No lo llamo para presionarlo ni ofrecerle un paquete, solo comentarle que estoy viendo muy de cerca en cuánto están cerrando de verdad los de 3 habitaciones por la zona esta semana. / Si le sirve, le paso esa referencia rápida por aquí sin compromiso. ¿Lo sigue teniendo disponible o ya está conversando con alguien?\"\n\n2) Versión en texto:\nHola Sr. Carlos, le saluda [TU NOMBRE] de Zoe Soluciones Inmobiliarias. Trabajo a diario en [ZONA] y vi su apartamento publicado. Estoy viendo en cuánto están cerrando realmente los de 3 habitaciones por aquí este mes; si le sirve la referencia se la paso por aquí sin compromiso. ¿Sigue disponible?"},"captacion-precio":{"input":"Apartamento 98 m², piso medio, cocina original, piden $52.000 porque el vecino del piso 8 vendió en $55.000 hace 6 meses.","output":"1) Lectura breve:\nDos inmuebles en el mismo edificio rara vez se venden igual: el piso 8 pudo tener cocina remodelada, mejor vista o haberse cerrado con financiamiento/descuento real por debajo de lo que se publicó. En [ZONA] hoy hay una brecha de 12% a 20% entre precio publicado y precio de cierre.\n\n2) Respuesta lista para WhatsApp:\nEntiendo totalmente la referencia de su vecino, es un dato útil. Lo que estamos viendo en [ZONA] estos últimos meses es que los cierres reales dependen mucho del estado de la cocina, los metros útiles y si el comprador paga de contado. Si arrancamos muy arriba, el inmueble se queda sin visitas las primeras 3 semanas y termina perdiendo fuerza. ¿Le parece si revisamos juntos los 2 últimos cierres comparables del edificio para fijar un precio de salida que sí atraiga ofertas serias?"},"captacion-ficha":{"input":"Townhouse en Cabudare, 145 m², 3 hab, 2.5 baños, planta eléctrica parcial, tanque 8.000 L, 2 puestos, vigilancia 24h, $68.000.","output":"1) Checklist rápido de lo que falta confirmar:\n- ¿Condominio mensual aproximado?\n- ¿Cocina equipada / aires incluidos?\n- ¿Acepta financiamiento o solo contado?\n\n2) Ficha lista para Instagram / WhatsApp:\nTownhouse listo para mudarte en [ZONA] — 145 m²\n\n• 3 habitaciones | 2,5 baños | 2 puestos de estacionamiento\n• Tanque subterráneo de 8.000 L y planta eléctrica parcial\n• Conjunto cerrado con vigilancia 24/7\n• Inversión: $68.000 USD\n\nIdeal si buscas tranquilidad, agua garantizada y buena distribución sin tener que remodelar desde cero.\nEscríbeme \"INFO\" y te envío el video recorrido y agendamos visita.\n[TU NOMBRE] · Zoe Soluciones Inmobiliarias"},"ventas-lead":{"input":"Lead escribió por Instagram: \"Hola, precio del apartamento en el Este?\"","output":"¡Hola! Claro que sí, te paso el precio y los detalles completos ahora mismo. Ese apartamento está en $[COMPLETAR] USD.\n\nPara enviarte también 1 o 2 opciones muy parecidas en [ZONA] que no se te escapen, cuéntame rapidito:\n1) ¿Lo buscas para vivir o inversión?\n2) ¿En qué rango de presupuesto te mueves y para cuándo te gustaría mudarte?\n\nSoy [TU NOMBRE], de Zoe Soluciones Inmobiliarias. Quedo atento por aquí."},"ventas-seguimiento":{"input":"Cliente: Andrea. Vio un apartamento en Nueva Segovia hace 3 días, dijo que lo hablaría con su esposo y no respondió más.","output":"Mensaje Día 3 (suave, sin presión):\nHola Andrea, ¿cómo estás? Te escribe [TU NOMBRE] de Zoe. Te escribo cortico solo para saber qué les pareció el apartamento de Nueva Segovia cuando lo conversaron con tu esposo, y si te quedó alguna duda sobre condominio o papeles. Sin apuro, cuando puedas me cuentas.\n\nMensaje Día 7 (valor + salida respetuosa):\nHola Andrea, espero que tengas buena semana. Me entró hoy una opción muy parecida en [ZONA] con mejor distribución y me acordé de lo que buscaban. ¿Siguen activos buscando o prefieres que pausemos por ahora?"},"ventas-comparativa":{"input":"Opción A: Apto 85 m² en El Este, $42.000, necesita pintura. Opción B: Apto 92 m² en Santa Elena, $48.000, remodelado con planta.","output":"Aquí tienes el resumen claro para comparar antes de visitar:\n\n• Opción A (El Este · 85 m² · $42.000): mejor precio de entrada y excelente ubicación; requiere inversión ligera en pintura/detalles.\n• Opción B (Santa Elena · 92 m² · $48.000): $6.000 más, pero ya está remodelado, tiene 7 m² adicionales y cuenta con planta eléctrica (te ahorras obra y tiempo).\n\nMi recomendación: si priorizas mudarte ya sin hacer arreglos, empieza visitando la Opción B; si prefieres cuidar capital inicial y personalizar a tu gusto, vamos con la A. ¿Cuál quieres ver primero mañana?"},"alquiler-filtro":{"input":"Interesado en apartamento amoblado 2 hab en El Este, canon $450/mes.","output":"¡Hola! Qué bueno que te interesó el apartamento en [ZONA]. Está en $450/mes (amoblado, 2 habitaciones).\n\nPara confirmar que encaje con lo que pide el propietario y coordinar la visita de una vez, ayúdame con 4 datos corticos:\n1) ¿Para cuántas personas sería? (¿niños o mascotas?)\n2) ¿A qué se dedican / empresa o actividad comercial?\n3) ¿Fecha estimada de mudanza?\n4) ¿Cuentas con los meses de negociación habituales al firmar?\n\nApenas me confirmes, cuadrando agenda te muestro el inmueble. Soy [TU NOMBRE], de Zoe."},"alquiler-anuncio":{"input":"Apto 2 hab, 2 baños, amoblado, aire en todos los ambientes, internet fibra, vigilancia 24h, Este de Barquisimeto, $480/mes.","output":"Alquiler listo para entrar en [ZONA] — $480/mes\n\n• 2 habitaciones | 2 baños | 100% amoblado\n• Aires acondicionados en todos los ambientes + internet fibra óptica\n• Vigilancia 24/7 y ubicación estratégica cerca de comercios y avenidas principales\n\nIdeal para pareja, ejecutivo o familia pequeña que busca llegar solo con las maletas.\nEscríbeme \"ALQUILER\" por WhatsApp y te paso fotos y horarios de visita hoy mismo.\n[TU NOMBRE] · Zoe Soluciones Inmobiliarias"},"alquiler-renovacion":{"input":"Inquilino cumplidor (Sr. Luis), contrato vence en 30 días, canon actual $380, ajuste propuesto a $420 por valor actual de la zona.","output":"Hola Sr. Luis, ¿cómo está? Le escribe [TU NOMBRE], de Zoe Soluciones Inmobiliarias.\n\nPrimero que nada, agradecerle porque ha sido un inquilino súper cumplido y cuidadoso con el apartamento durante todo este año. Como en 30 días llegamos a la fecha de renovación, revisamos con el propietario cómo está el mercado actual en [ZONA] (donde unidades similares ya están entre $440 y $470).\n\nPor su excelente historial, el propietario propone renovar con un ajuste moderado a $420/mes para mantener condiciones favorables para ambos. ¿Le parece bien si lo conversamos esta semana y dejamos listo el anexo?"},"gerencia-resumen":{"input":"Semana del 15 al 19 dic: 14 leads nuevos, 5 visitas hechas, 1 reserva cerrada, 3 inmuebles llevan +60 días sin visitas en el Oeste.","output":"Resumen semanal · Zoe Soluciones Inmobiliarias ([ZONA])\n\n• Movimiento de la semana: 14 leads nuevos → 5 visitas (36% conversión) → 1 reserva cerrada.\n• Foco rojo (propiedades estancadas): 3 inmuebles en el Oeste superan los 60 días sin visitas. Causa probable: precio fuera de cierre real o fotos/copy desactualizados.\n• Cuello de botella principal: seguimiento a los 9 leads que preguntaron y no agendaron visita.\n\nSiguiente paso concreto para el lunes:\n1) Llamar a los 3 propietarios estancados con comparativa real de cierre.\n2) Enviar mensaje de reactivación de 3 líneas a los 9 leads abiertos antes de las 11:00 AM."},"gerencia-reunion":{"input":"Equipo de 8 asesores, meta: mejorar velocidad de respuesta (<3 min) y reactivar 20 leads fríos esta semana.","output":"Guión reunión rápida de 15 minutos — Lunes 8:30 AM\n\n• Min 0–3 (Pulso rápido): Celebrar cierres/visitas de la semana pasada y preguntar: \"¿Cuál fue el mayor freno que tuvieron por WhatsApp?\"\n• Min 3–8 (Foco de la semana): Dos metas claras y medibles:\n  1) Responder cada lead nuevo en menos de 3 minutos usando nuestro prompt de calificación.\n  2) Rescatar 3 leads fríos por asesor hoy mismo antes del mediodía.\n• Min 8–12 (Práctica relámpago): Un asesor muestra en voz alta su mejor mensaje de seguimiento.\n• Min 12–15 (Compromiso): Cada asesor dice en 1 frase qué inmueble o cliente va a destrabar hoy."},"gerencia-queja":{"input":"Propietaria molesta (Sra. Elena) dice que lleva 3 semanas sin recibir reporte de su apartamento en venta.","output":"Hola Sra. Elena, le saluda [TU NOMBRE], de Zoe Soluciones Inmobiliarias.\n\nTiene toda la razón en escribirme y le pido disculpas directas por no haberle enviado su reporte esta semana: la comunicación constante es nuestra responsabilidad y aquí fallamos nosotros.\n\nYa mismo estoy revisando con el asesor asignado el detalle de consultas, alcance en redes y comentarios de los interesados sobre su apartamento. Hoy antes de las 4:00 PM le envío el informe completo por aquí y, si le parece, hacemos una llamada de 5 minutos para definir el plan de la próxima semana. Gracias por decírnoslo de frente."}};
+      const ROLE_DESCRIPTIONS = {"captacion":"Para captar propietarios, defender precio con argumentos y crear fichas listas para publicar.","ventas":"Para responder leads en menos de 3 minutos, hacer seguimiento humano y cerrar más visitas.","alquileres":"Para filtrar inquilinos con respeto, publicar anuncios efectivos y manejar renovaciones.","gerencia":"Para resumir tu cartera semanal, dirigir reuniones de 15 min y resolver quejas con criterio.","todos":"Vista completa con los 12 prompts organizados por rol."};
+
       const PASO_0 = DATA.PASO_0;
       const ROLES = DATA.ROLES;
+      const ALL_TAB_ID = 'todos';
       const PLACEHOLDER = /(\[TU NOMBRE\]|\[ZONA\])/g;
       const COPIED_MS = 2500;
+
+      const TAB_ITEMS = ROLES.map(function (r) {
+        return { id: r.id, label: r.label, count: r.prompts.length };
+      }).concat([{
+        id: ALL_TAB_ID,
+        label: 'Todos (' + ROLES.reduce(function (acc, r) { return acc + r.prompts.length; }, 0) + ')',
+        count: ROLES.reduce(function (acc, r) { return acc + r.prompts.length; }, 0)
+      }]);
 
       let state = {
         name: '',
         zone: '',
         roleId: ROLES[0].id,
         copiedId: null,
-        failedId: null
+        failedId: null,
+        pasoOpen: false,
+        openExamples: {}
       };
       let resetTimer = null;
 
@@ -682,6 +945,12 @@
         if (trimmedName) result = result.split('[TU NOMBRE]').join(trimmedName);
         if (trimmedZone) result = result.split('[ZONA]').join(trimmedZone);
         return result;
+      }
+
+      function personalizeExample(template, name, zone) {
+        const displayName = name.trim() || 'María';
+        const displayZone = zone.trim() || 'Este de Barquisimeto';
+        return template.split('[TU NOMBRE]').join(displayName).split('[ZONA]').join(displayZone);
       }
 
       async function copyText(text) {
@@ -737,7 +1006,7 @@
         resetTimer = setTimeout(function () {
           state.copiedId = null;
           state.failedId = null;
-          renderPrompts();
+          renderPrompts(false);
         }, COPIED_MS);
       }
 
@@ -751,7 +1020,7 @@
           state.copiedId = null;
           state.failedId = id;
         }
-        renderPrompts();
+        renderPrompts(false);
         scheduleReset();
       }
 
@@ -786,27 +1055,161 @@
               span.textContent = '[ZONA]';
               div.appendChild(span);
             }
-          } else if (part) {
+          } else {
             div.appendChild(document.createTextNode(part));
           }
         }
         return div;
       }
 
-      function buildCard(prompt, isPaso) {
+      function buildExampleBox(promptId) {
+        const ex = EXAMPLES[promptId];
+        if (!ex) return null;
+
+        const details = document.createElement('details');
+        details.className = 'exampleBox';
+        if (state.openExamples[promptId]) details.open = true;
+
+        details.addEventListener('toggle', function () {
+          state.openExamples[promptId] = details.open;
+        });
+
+        const summary = document.createElement('summary');
+        summary.className = 'exampleSummary';
+
+        const labelSpan = document.createElement('span');
+        labelSpan.textContent = 'Ver ejemplo real (cómo responde la IA)';
+        const chevron = document.createElement('span');
+        chevron.className = 'exampleChevron';
+        chevron.setAttribute('aria-hidden', 'true');
+        chevron.textContent = '▾';
+
+        summary.appendChild(labelSpan);
+        summary.appendChild(chevron);
+        details.appendChild(summary);
+
+        const body = document.createElement('div');
+        body.className = 'exampleBody';
+
+        if (ex.input) {
+          const inLabel = document.createElement('p');
+          inLabel.className = 'exampleLabel';
+          inLabel.textContent = 'Ejemplo de datos que le pasas';
+          body.appendChild(inLabel);
+
+          const inBox = document.createElement('p');
+          inBox.className = 'exampleInput';
+          inBox.textContent = ex.input;
+          body.appendChild(inBox);
+        }
+
+        const outLabel = document.createElement('p');
+        outLabel.className = 'exampleLabel';
+        outLabel.textContent = 'Así responde la IA';
+        body.appendChild(outLabel);
+
+        const outBox = document.createElement('div');
+        outBox.className = 'exampleOutput';
+        outBox.textContent = personalizeExample(ex.output, state.name, state.zone);
+        body.appendChild(outBox);
+
+        details.appendChild(body);
+        return details;
+      }
+
+      function buildPasoCard() {
+        const copied = state.copiedId === PASO_0.id;
+        const failed = state.failedId === PASO_0.id;
+
+        const article = document.createElement('article');
+        article.className = 'paso pasoCompact';
+        article.setAttribute('data-prompt', PASO_0.id);
+        if (copied) article.setAttribute('data-copied', 'true');
+
+        const header = document.createElement('div');
+        header.className = 'pasoHeader';
+
+        const textWrap = document.createElement('div');
+        textWrap.className = 'pasoHeaderText';
+
+        const kicker = document.createElement('p');
+        kicker.className = 'kicker';
+        kicker.textContent = 'Paso 0 · Empieza aquí (1 sola vez por chat)';
+        textWrap.appendChild(kicker);
+
+        const h2 = document.createElement('h2');
+        h2.className = 'cardTitle';
+        h2.textContent = 'Enséñale a la IA quién eres antes de usar los prompts';
+        textWrap.appendChild(h2);
+
+        header.appendChild(textWrap);
+
+        const actions = document.createElement('div');
+        actions.className = 'pasoActions';
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = copied ? 'copyMini copyDone' : 'copyMini';
+        copyBtn.setAttribute('aria-live', 'polite');
+        if (copied) copyBtn.textContent = '¡Copiado! ✓';
+        else if (failed) copyBtn.textContent = 'Error al copiar';
+        else copyBtn.textContent = 'Copiar Paso 0';
+        copyBtn.addEventListener('click', function () {
+          handleCopy(PASO_0.id, PASO_0.body);
+        });
+        actions.appendChild(copyBtn);
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'pasoToggle';
+        toggleBtn.setAttribute('aria-expanded', state.pasoOpen ? 'true' : 'false');
+        toggleBtn.textContent = state.pasoOpen ? 'Ocultar' : 'Ver texto';
+        toggleBtn.addEventListener('click', function () {
+          state.pasoOpen = !state.pasoOpen;
+          renderPrompts(false);
+        });
+        actions.appendChild(toggleBtn);
+
+        header.appendChild(actions);
+        article.appendChild(header);
+
+        if (state.pasoOpen) {
+          const bodyWrap = document.createElement('div');
+          bodyWrap.className = 'pasoBodyWrap';
+          bodyWrap.appendChild(buildPromptBody(PASO_0.body));
+
+          const fullCopyBtn = document.createElement('button');
+          fullCopyBtn.type = 'button';
+          fullCopyBtn.className = copied ? 'copy copyDone' : 'copy';
+          fullCopyBtn.textContent = copied ? '¡Copiado! ✓' : 'Copiar Paso 0';
+          fullCopyBtn.addEventListener('click', function () {
+            handleCopy(PASO_0.id, PASO_0.body);
+          });
+          bodyWrap.appendChild(fullCopyBtn);
+
+          const exBox = buildExampleBox(PASO_0.id);
+          if (exBox) bodyWrap.appendChild(exBox);
+
+          article.appendChild(bodyWrap);
+        }
+
+        return article;
+      }
+
+      function buildCard(prompt, roleLabel) {
         const copied = state.copiedId === prompt.id;
         const failed = state.failedId === prompt.id;
 
         const article = document.createElement('article');
-        article.className = isPaso ? 'paso' : 'card';
+        article.className = 'card';
         article.setAttribute('data-prompt', prompt.id);
         if (copied) article.setAttribute('data-copied', 'true');
 
-        if (isPaso) {
-          const kicker = document.createElement('p');
-          kicker.className = 'kicker';
-          kicker.textContent = 'Empieza aquí';
-          article.appendChild(kicker);
+        if (roleLabel) {
+          const tag = document.createElement('p');
+          tag.className = 'roleTag';
+          tag.textContent = roleLabel;
+          article.appendChild(tag);
         }
 
         const h2 = document.createElement('h2');
@@ -829,42 +1232,106 @@
         });
 
         article.appendChild(btn);
+
+        const exBox = buildExampleBox(prompt.id);
+        if (exBox) article.appendChild(exBox);
+
         return article;
+      }
+
+      function selectRole(roleId, shouldScroll) {
+        state.roleId = roleId;
+        renderTabs();
+        renderPrompts(true);
+        if (shouldScroll) {
+          const banner = document.getElementById('role-banner');
+          if (banner) {
+            const rect = banner.getBoundingClientRect();
+            if (rect.top < 120 || rect.top > window.innerHeight * 0.65) {
+              banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+        }
       }
 
       function renderTabs() {
         tabsEl.innerHTML = '';
-        for (let i = 0; i < ROLES.length; i++) {
-          const item = ROLES[i];
+        for (let i = 0; i < TAB_ITEMS.length; i++) {
+          const item = TAB_ITEMS[i];
           const selected = item.id === state.roleId;
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.setAttribute('role', 'tab');
           btn.id = 'tab-' + item.id;
-          btn.className = 'tab';
+          btn.className = item.id === ALL_TAB_ID ? 'tab tabAll' : 'tab';
           btn.setAttribute('aria-selected', selected ? 'true' : 'false');
           btn.setAttribute('aria-controls', 'panel-' + item.id);
           btn.tabIndex = selected ? 0 : -1;
           btn.textContent = item.label;
           btn.addEventListener('click', function () {
-            state.roleId = item.id;
-            renderTabs();
-            renderPrompts();
+            selectRole(item.id, true);
           });
           tabsEl.appendChild(btn);
         }
       }
 
-      function renderPrompts() {
-        const role = ROLES.find(function (r) { return r.id === state.roleId; }) || ROLES[0];
+      function renderPrompts(animate) {
         pasoSlot.innerHTML = '';
-        pasoSlot.appendChild(buildCard(PASO_0, true));
+        pasoSlot.appendChild(buildPasoCard());
 
-        rolePanel.id = 'panel-' + role.id;
-        rolePanel.setAttribute('aria-labelledby', 'tab-' + role.id);
+        const isAll = state.roleId === ALL_TAB_ID;
+        const role = ROLES.find(function (r) { return r.id === state.roleId; }) || ROLES[0];
+
+        rolePanel.id = 'panel-' + (isAll ? ALL_TAB_ID : role.id);
+        rolePanel.setAttribute('aria-labelledby', 'tab-' + (isAll ? ALL_TAB_ID : role.id));
         rolePanel.innerHTML = '';
-        for (let i = 0; i < role.prompts.length; i++) {
-          rolePanel.appendChild(buildCard(role.prompts[i], false));
+
+        const banner = document.createElement('div');
+        banner.className = 'roleBanner';
+        banner.id = 'role-banner';
+
+        const bannerTop = document.createElement('div');
+        bannerTop.className = 'roleBannerTop';
+
+        const bannerTitle = document.createElement('p');
+        bannerTitle.className = 'roleBannerTitle';
+        bannerTitle.textContent = isAll ? 'Todos los roles' : 'Rol: ' + role.label;
+
+        const bannerCount = document.createElement('span');
+        bannerCount.className = 'roleBannerCount';
+        const count = isAll
+          ? ROLES.reduce(function (acc, r) { return acc + r.prompts.length; }, 0)
+          : role.prompts.length;
+        bannerCount.textContent = count + ' prompts listos';
+
+        bannerTop.appendChild(bannerTitle);
+        bannerTop.appendChild(bannerCount);
+        banner.appendChild(bannerTop);
+
+        const bannerDesc = document.createElement('p');
+        bannerDesc.className = 'roleBannerDesc';
+        bannerDesc.textContent = ROLE_DESCRIPTIONS[isAll ? ALL_TAB_ID : role.id] || '';
+        banner.appendChild(bannerDesc);
+
+        rolePanel.appendChild(banner);
+
+        if (isAll) {
+          for (let r = 0; r < ROLES.length; r++) {
+            const group = ROLES[r];
+            for (let p = 0; p < group.prompts.length; p++) {
+              rolePanel.appendChild(buildCard(group.prompts[p], group.label));
+            }
+          }
+        } else {
+          for (let i = 0; i < role.prompts.length; i++) {
+            rolePanel.appendChild(buildCard(role.prompts[i], null));
+          }
+        }
+
+        if (animate) {
+          rolePanel.classList.remove('roleFade');
+          void rolePanel.offsetWidth;
+          rolePanel.classList.add('roleFade');
         }
       }
 
@@ -872,16 +1339,14 @@
         const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
         if (keys.indexOf(event.key) === -1) return;
         event.preventDefault();
-        const index = ROLES.findIndex(function (r) { return r.id === state.roleId; });
+        const index = TAB_ITEMS.findIndex(function (r) { return r.id === state.roleId; });
         let next = index;
-        if (event.key === 'ArrowRight') next = (index + 1) % ROLES.length;
-        if (event.key === 'ArrowLeft') next = (index - 1 + ROLES.length) % ROLES.length;
+        if (event.key === 'ArrowRight') next = (index + 1) % TAB_ITEMS.length;
+        if (event.key === 'ArrowLeft') next = (index - 1 + TAB_ITEMS.length) % TAB_ITEMS.length;
         if (event.key === 'Home') next = 0;
-        if (event.key === 'End') next = ROLES.length - 1;
-        state.roleId = ROLES[next].id;
-        renderTabs();
-        renderPrompts();
-        const nextBtn = document.getElementById('tab-' + state.roleId);
+        if (event.key === 'End') next = TAB_ITEMS.length - 1;
+        selectRole(TAB_ITEMS[next].id, true);
+        const nextBtn = document.getElementById('tab-' + TAB_ITEMS[next].id);
         if (nextBtn) nextBtn.focus();
       });
 
@@ -894,40 +1359,41 @@
 
       nameInput.addEventListener('input', function (event) {
         state.name = event.target.value;
-        renderPrompts();
+        renderPrompts(false);
       });
 
       zoneInput.addEventListener('input', function (event) {
         state.zone = event.target.value;
-        renderPrompts();
+        renderPrompts(false);
       });
 
-
+      // === Guía PDF opcional (captura de correo) ===
       const SUBMIT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw23ZJ7E4mZAZMUNFCgDvYOoA_S_y1X4-w2DIklw0akAPEAIOT0zWXDa4C62Dv5rV4/exec';
       const GUIDE_STORAGE_KEY = 'menosclick_zoe_guide_unlocked_v1';
+
       const guideCard = document.getElementById('guide-card');
       const guideForm = document.getElementById('guide-form');
       const guideNameInput = document.getElementById('guide-name');
       const guideEmailInput = document.getElementById('guide-email');
+      const guideError = document.getElementById('guide-error');
       const guideSubmitBtn = document.getElementById('guide-submit');
-      const guideErrorEl = document.getElementById('guide-error');
-      const guideSuccessEl = document.getElementById('guide-success');
+      const guideSuccess = document.getElementById('guide-success');
 
       function showGuideUnlocked() {
         if (guideForm) guideForm.classList.add('guideHidden');
-        if (guideSuccessEl) guideSuccessEl.classList.remove('guideHidden');
+        if (guideSuccess) guideSuccess.classList.remove('guideHidden');
       }
 
       function showGuideError(msg) {
-        if (!guideErrorEl) return;
-        guideErrorEl.textContent = msg;
-        guideErrorEl.classList.remove('guideHidden');
+        if (!guideError) return;
+        guideError.textContent = msg;
+        guideError.classList.remove('guideHidden');
       }
 
-      function clearGuideError() {
-        if (!guideErrorEl) return;
-        guideErrorEl.textContent = '';
-        guideErrorEl.classList.add('guideHidden');
+      function hideGuideError() {
+        if (!guideError) return;
+        guideError.textContent = '';
+        guideError.classList.add('guideHidden');
       }
 
       try {
@@ -936,19 +1402,10 @@
         }
       } catch (e) {}
 
-      // Two-way sync: typing in personalizer populates guideName if empty, and vice versa
-      nameInput.addEventListener('input', function () {
-        if (guideNameInput && !guideNameInput.value.trim()) {
-          guideNameInput.value = nameInput.value;
-        }
-      });
-
-      if (guideNameInput) {
-        guideNameInput.addEventListener('input', function () {
-          if (!state.name.trim()) {
-            nameInput.value = guideNameInput.value;
-            state.name = guideNameInput.value;
-            renderPrompts();
+      if (guideCard) {
+        guideCard.addEventListener('toggle', function () {
+          if (guideCard.open && guideNameInput && !guideNameInput.value.trim() && state.name.trim()) {
+            guideNameInput.value = state.name.trim();
           }
         });
       }
@@ -956,10 +1413,10 @@
       if (guideForm) {
         guideForm.addEventListener('submit', async function (event) {
           event.preventDefault();
-          clearGuideError();
+          hideGuideError();
 
-          const nombre = (guideNameInput ? guideNameInput.value : '').trim() || state.name.trim();
-          const correo = (guideEmailInput ? guideEmailInput.value : '').trim();
+          const nombre = (guideNameInput ? guideNameInput.value : '').trim();
+          const correo = (guideEmailInput ? guideEmailInput.value : '').trim().toLowerCase();
 
           if (!nombre) {
             showGuideError('Escribe tu nombre para continuar.');
@@ -980,7 +1437,7 @@
           if (!state.name.trim()) {
             state.name = nombre;
             nameInput.value = nombre;
-            renderPrompts();
+            renderPrompts(false);
           }
 
           const currentRole = ROLES.find(function (r) { return r.id === state.roleId; }) || ROLES[0];
@@ -988,7 +1445,7 @@
             nombre: nombre,
             correo: correo,
             zona: state.zone.trim(),
-            rol: currentRole ? currentRole.label : '',
+            rol: state.roleId === ALL_TAB_ID ? 'Todos' : (currentRole ? currentRole.label : ''),
             fuente: 'Taller Zoe Barquisimeto (21 dic 2026)',
             permiso_newsletter: 'Sí'
           };
@@ -1023,7 +1480,7 @@
       }
 
       renderTabs();
-      renderPrompts();
+      renderPrompts(false);
     })();
   </script>
 </body>
