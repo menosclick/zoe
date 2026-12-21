@@ -7,8 +7,9 @@
 .brand{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d4af5f;margin-bottom:14px}
 h1{font-size:25px;line-height:1.25;margin:0 0 10px}p{color:#c9c3b6;line-height:1.5;margin:0 0 22px;font-size:15px}
 label{display:block;font-size:13px;color:#d4af5f;margin:0 0 6px}
-input{width:100%;padding:14px;border-radius:12px;border:1px solid #3a3528;background:#15151a;color:#fff;font-size:16px;margin-bottom:16px}
-input:focus{outline:none;border-color:#d4af5f}
+input,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #3a3528;background:#15151a;color:#fff;font-size:16px;font-family:inherit;margin-bottom:16px}
+textarea{min-height:78px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:#d4af5f}
 .btn{display:block;width:100%;text-align:center;text-decoration:none;padding:15px;border:0;border-radius:12px;background:linear-gradient(135deg,#e6c77a,#b8913f);color:#141210;font-weight:700;font-size:16px;cursor:pointer}
 .btn:disabled{opacity:.6}#ok{display:none;text-align:center}#ok h1{margin-top:6px}.err{color:#ff9a8a;font-size:14px;min-height:18px}
 </style></head><body><main class="card">
@@ -20,6 +21,7 @@ input:focus{outline:none;border-color:#d4af5f}
 <label for="nombre">Nombre</label><input id="nombre" required maxlength="80" autocomplete="name" placeholder="Tu nombre">
 <label for="whatsapp">WhatsApp</label><input id="whatsapp" type="tel" required maxlength="25" autocomplete="tel" placeholder="+58 412 000 0000">
 <label for="correo">Correo electrónico</label><input id="correo" type="email" required maxlength="120" autocomplete="email" placeholder="nombre@correo.com">
+<label for="resena">En una frase, ¿qué fue lo más útil del taller hoy? (opcional)</label><textarea id="resena" maxlength="280" placeholder="Ej: Salir con mi agente instalado y mi primer carrusel listo."></textarea>
 <div class="err" id="err"></div>
 <button class="btn" id="b" type="submit">Suscribirme</button>
 </form></section>
@@ -28,10 +30,10 @@ input:focus{outline:none;border-color:#d4af5f}
 <script>
 const URL_ENDPOINT='https://script.google.com/macros/s/AKfycbw23ZJ7E4mZAZMUNFCgDvYOoA_S_y1X4-w2DIklw0akAPEAIOT0zWXDa4C62Dv5rV4/exec';
 document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();
-const nombre=document.getElementById('nombre').value.trim(),whatsapp=document.getElementById('whatsapp').value.trim(),correo=document.getElementById('correo').value.trim();
-if(!nombre||!whatsapp||!correo){document.getElementById('err').textContent='Completa los tres campos.';return}
+const nombre=document.getElementById('nombre').value.trim(),whatsapp=document.getElementById('whatsapp').value.trim(),correo=document.getElementById('correo').value.trim(),resena=document.getElementById('resena').value.trim();
+if(!nombre||!whatsapp||!correo){document.getElementById('err').textContent='Completa tu nombre, WhatsApp y correo.';return}
 const b=document.getElementById('b');b.disabled=true;b.textContent='Enviando...';
-const payload={nombre,correo,whatsapp,zona:'WhatsApp: '+whatsapp,rol:'Asesor Zoe',fuente:'Taller Zoe Barquisimeto (21 dic 2026)',permiso_newsletter:'Sí'};
+const payload={nombre,correo,whatsapp,resena,zona:'WhatsApp: '+whatsapp,rol:resena?'Asesor Zoe | Reseña: '+resena:'Asesor Zoe',fuente:'Taller Zoe Barquisimeto (21 dic 2026)',permiso_newsletter:'Sí'};
 try{await fetch(URL_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
 document.getElementById('form-box').style.display='none';document.getElementById('ok').style.display='block';}
 catch(x){document.getElementById('err').textContent='Revisa tu conexión e intenta de nuevo.';b.disabled=false;b.textContent='Suscribirme';}
