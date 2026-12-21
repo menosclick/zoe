@@ -1,31 +1,43 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Newsletter | Zoe × MenosClick</title><meta name="robots" content="noindex">
+<title>Guía Inmobiliaria Venezuela 2026 | Zoe × MenosClick</title><meta name="robots" content="noindex">
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at 20% 0%,#2a2214 0%,#0d0d10 55%);color:#f3efe6;display:flex;align-items:center;justify-content:center;padding:24px}
-.card{width:100%;max-width:440px;background:rgba(255,255,255,.04);border:1px solid rgba(212,175,95,.35);border-radius:20px;padding:30px 24px}
-.brand{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d4af5f;margin-bottom:14px}
-h1{font-size:25px;line-height:1.25;margin:0 0 10px}p{color:#c9c3b6;line-height:1.5;margin:0 0 22px;font-size:15px}
-label{display:block;font-size:13px;color:#d4af5f;margin:0 0 6px}
-input,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #3a3528;background:#15151a;color:#fff;font-size:16px;font-family:inherit;margin-bottom:16px}
-textarea{min-height:78px;resize:vertical}
-input:focus,textarea:focus{outline:none;border-color:#d4af5f}
-.btn{display:block;width:100%;text-align:center;text-decoration:none;padding:15px;border:0;border-radius:12px;background:linear-gradient(135deg,#e6c77a,#b8913f);color:#141210;font-weight:700;font-size:16px;cursor:pointer}
-.btn:disabled{opacity:.6}#ok{display:none;text-align:center}#ok h1{margin-top:6px}.err{color:#ff9a8a;font-size:14px;min-height:18px}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at 20% 0%,#2a1912 0%,#0d0d10 55%);color:#f3efe6;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:100%;max-width:460px;background:rgba(255,255,255,.04);border:1px solid rgba(255,90,48,.35);border-radius:20px;padding:28px 24px}
+.brand{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#ff6b45;margin-bottom:16px}
+.hero{display:flex;gap:16px;align-items:center;margin-bottom:22px}
+.cover{width:96px;flex-shrink:0;border-radius:10px;border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 24px rgba(0,0,0,.45)}
+h1{font-size:22px;line-height:1.22;margin:0 0 8px}p{color:#c9c3b6;line-height:1.45;margin:0;font-size:14px}
+label{display:block;font-size:13px;color:#f3efe6;margin:0 0 6px;font-weight:600}
+input,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #35302d;background:#15151a;color:#fff;font-size:16px;font-family:inherit;margin-bottom:15px}
+textarea{min-height:74px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:#ff5a30}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;padding:15px;border:0;border-radius:12px;background:#ff5a30;color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+.btn:disabled{opacity:.6}#ok{display:none;text-align:center}#ok h1{margin:10px 0 8px}#ok p{margin-bottom:20px}.err{color:#ff9a8a;font-size:14px;min-height:18px}
 </style></head><body><main class="card">
 <div class="brand">Zoe Soluciones Inmobiliarias × MenosClick</div>
 <section id="form-box">
-<h1>Suscríbete al newsletter de MenosClick</h1>
-<p>Deja tus datos para recibir material práctico y tips de IA aplicada al negocio inmobiliario.</p>
+<div class="hero">
+<img class="cover" src="./portada-guia.png" alt="Portada Guía: Se vende, se alquila, se busca">
+<div>
+<h1>Recibe la guía y el newsletter de MenosClick</h1>
+<p>Deja tus datos para descargar <strong>Se vende, se alquila, se busca</strong> (20 páginas) y recibir tips prácticos de IA.</p>
+</div>
+</div>
 <form id="f">
 <label for="nombre">Nombre</label><input id="nombre" required maxlength="80" autocomplete="name" placeholder="Tu nombre">
 <label for="whatsapp">WhatsApp</label><input id="whatsapp" type="tel" required maxlength="25" autocomplete="tel" placeholder="+58 412 000 0000">
 <label for="correo">Correo electrónico</label><input id="correo" type="email" required maxlength="120" autocomplete="email" placeholder="nombre@correo.com">
 <label for="resena">En una frase, ¿qué fue lo más útil del taller hoy? (opcional)</label><textarea id="resena" maxlength="280" placeholder="Ej: Salir con mi agente instalado y mi primer carrusel listo."></textarea>
 <div class="err" id="err"></div>
-<button class="btn" id="b" type="submit">Suscribirme</button>
+<button class="btn" id="b" type="submit">Descargar guía y suscribirme</button>
 </form></section>
-<section id="ok"><h1>¡Listo! Gracias por venir hoy.</h1><p>Tus datos quedaron registrados. Pronto te escribimos con el material del taller.</p></section>
+<section id="ok">
+<img class="cover" style="width:120px;margin:0 auto 12px;display:block" src="./portada-guia.png" alt="Portada Guía MenosClick">
+<h1>¡Listo! Gracias por venir hoy.</h1>
+<p>Tus datos quedaron registrados. Descarga tu guía aquí:</p>
+<a class="btn" href="./guia-demanda-inmobiliaria-venezuela-menosclick.pdf" download>Descargar guía (PDF · 20 páginas)</a>
+</section>
 </main>
 <script>
 const URL_ENDPOINT='https://script.google.com/macros/s/AKfycbw23ZJ7E4mZAZMUNFCgDvYOoA_S_y1X4-w2DIklw0akAPEAIOT0zWXDa4C62Dv5rV4/exec';
@@ -36,6 +48,6 @@ const b=document.getElementById('b');b.disabled=true;b.textContent='Enviando...'
 const payload={nombre,correo,whatsapp,resena,zona:'WhatsApp: '+whatsapp,rol:resena?'Asesor Zoe | Reseña: '+resena:'Asesor Zoe',fuente:'Taller Zoe Barquisimeto (21 dic 2026)',permiso_newsletter:'Sí'};
 try{await fetch(URL_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
 document.getElementById('form-box').style.display='none';document.getElementById('ok').style.display='block';}
-catch(x){document.getElementById('err').textContent='Revisa tu conexión e intenta de nuevo.';b.disabled=false;b.textContent='Suscribirme';}
+catch(x){document.getElementById('err').textContent='Revisa tu conexión e intenta de nuevo.';b.disabled=false;b.textContent='Descargar guía y suscribirme';}
 });
 </script></body></html>
